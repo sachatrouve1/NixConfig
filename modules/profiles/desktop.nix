@@ -9,6 +9,7 @@ _: {
     ../core/shell.nix
     ../core/firewall.nix
     ../core/hardening.nix
+    ../core/hypr_env.nix
     ../services/greetd.nix
     ../services/docker.nix
     ../services/ollama.nix
@@ -17,6 +18,4 @@ _: {
     ../services/virtual.nix
     ../services/wine.nix
   ];
-
-  programs.hyprland.enable = true;
 }

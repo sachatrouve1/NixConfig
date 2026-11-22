@@ -11,6 +11,7 @@ _: {
     ../core/shell.nix
     ../core/firewall.nix
     ../core/hardening.nix
+    ../core/hypr_env.nix
     ../services/greetd.nix
     ../services/docker.nix
     ../services/nix-ld.nix
@@ -18,9 +19,7 @@ _: {
     ../services/wine.nix
     ../services/ollama.nix
     ../services/mariadb.nix
-    ../services/bentopdf.nix
+    # ../services/bentopdf.nix
   ];
 
-  programs.hyprland.enable = true;
-  programs.hyprlock.enable = true;
 }

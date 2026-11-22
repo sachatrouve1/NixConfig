@@ -11,6 +11,17 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    helium = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    preservation = {
+      url = "github:nix-community/preservation";
+    };
   };
 
   outputs =
@@ -19,6 +30,9 @@
       nixpkgs,
       home-manager,
       nix-cachyos-kernel,
+      helium,
+      disko,
+      preservation,
       ...
     }@inputs:
     let
@@ -42,6 +56,9 @@
           modules = [
             ./hosts/${hostName}
 
+            disko.nixosModules.disko
+            preservation.nixosModules.preservation
+
             home-manager.nixosModules.home-manager
             {
               home-manager = {
@@ -62,8 +79,7 @@
             ({ pkgs, ... }: {
               # Apply CachyOS overlay if useCachy = true
               nixpkgs.overlays = [
-                (import ./overlays/nvidia-offload.nix)
-                (import ./overlays/playwright.nix)
+                helium.overlays.default
               ]
               ++ lib.optional useCachy nix-cachyos-kernel.overlays.pinned;
 

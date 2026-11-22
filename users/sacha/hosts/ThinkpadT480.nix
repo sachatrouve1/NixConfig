@@ -2,9 +2,9 @@
 {
   imports = [
     ../../../home-modules/base.nix
-    ../../../home-modules/features/gaming.nix
     ../../../home-modules/features/hyprland.nix
     ../../../home-modules/features/librewolf.nix
+    ../../../home-modules/features/helium.nix
     ../../../home-modules/features/lazyvim/lazyvim.nix
     ../../../home-modules/features/vscode/vscode.nix
     ../../../home-modules/features/direnv.nix
@@ -87,7 +87,7 @@
       killall
       tetris
       adwaita-fonts
-      localsend
+      vt-cli
       (pkgs.writeShellScriptBin "pdftotext" ''
         for file in "''$@"; do
         if [ -f "''$file" ]; then
@@ -123,9 +123,10 @@
       protontricks
       inkscape
       seahorse
-      chromium
       stellarium
-      # audacity
+      localsend
+      openfortivpn
+      audacity
     ];
   };
 

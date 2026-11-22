@@ -1,5 +1,12 @@
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 let
+  isThinkpad = config.networking.hostName == "ThinkpadT480";
+
   pkgs-9-4 =
     import
       (fetchTarball {
@@ -10,6 +17,47 @@ let
         system = pkgs.stdenv.hostPlatform.system;
         config.allowUnfree = true;
       };
+
+  nvidiaOffload =
+    pkg:
+    pkgs.symlinkJoin {
+      name = "${pkg.name or "package"}-nvidia-offload";
+      paths = [ pkg ];
+      nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+      postBuild = ''
+        if [ -d "$out/bin" ]; then
+          for file in "$out"/bin/*; do
+            if [ -L "$file" ]; then
+              target="$(readlink -f "$file")"
+              rm "$file"
+              makeWrapper "$target" "$file" \
+                --set __NV_PRIME_RENDER_OFFLOAD 1 \
+                --set __NV_PRIME_RENDER_OFFLOAD_PROVIDER NVIDIA-G0 \
+                --set __GLX_VENDOR_LIBRARY_NAME nvidia \
+                --set __VK_LAYER_NV_optimus NVIDIA_only
+            fi
+          done
+        fi
+
+        if [ -d "$out/share/applications" ]; then
+          rm -rf "$out/share/applications"
+          mkdir -p "$out/share/applications"
+          for desktop in ${pkg}/share/applications/*.desktop; do
+            if [ -f "$desktop" ]; then
+              sed -E "s|^Exec=(\S*/)?(\S+)|Exec=$out/bin/\2|" "$desktop" > "$out/share/applications/$(basename "$desktop")"
+              if ! grep -q "PrefersNonDefaultGPU" "$out/share/applications/$(basename "$desktop")"; then
+                echo "PrefersNonDefaultGPU=true" >> "$out/share/applications/$(basename "$desktop")"
+              fi
+              if ! grep -q "X-KDE-RunOnDiscreteGpu" "$out/share/applications/$(basename "$desktop")"; then
+                echo "X-KDE-RunOnDiscreteGpu=true" >> "$out/share/applications/$(basename "$desktop")"
+              fi
+            fi
+          done
+        fi
+      '';
+    };
+
+  wrapIfThinkpad = pkg: if isThinkpad then nvidiaOffload pkg else pkg;
 in
 {
   programs = {
@@ -18,6 +66,18 @@ in
       extraCompatPackages = [
         pkgs.proton-ge-bin
       ];
+      package =
+        if isThinkpad then
+          pkgs.steam.override {
+            extraEnv = {
+              __NV_PRIME_RENDER_OFFLOAD = "1";
+              __NV_PRIME_RENDER_OFFLOAD_PROVIDER = "NVIDIA-G0";
+              __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+              __VK_LAYER_NV_optimus = "NVIDIA_only";
+            };
+          }
+        else
+          pkgs.steam;
     };
 
     gamemode.enable = true;
@@ -28,13 +88,17 @@ in
     };
   };
 
-  environment.sessionVariables = {
+  environment.sessionVariables = lib.mkIf isThinkpad {
     GAMEMODERUNEXEC = "nvidia-offload";
   };
 
   environment.systemPackages = with pkgs; [
     mangohud
-    (nvidiaOffload pkgs-9-4.prismlauncher)
+    (wrapIfThinkpad pkgs-9-4.prismlauncher)
+    (wrapIfThinkpad lutris)
+    (wrapIfThinkpad heroic)
+    (wrapIfThinkpad supertuxkart)
+    (wrapIfThinkpad ryubing)
   ];
 
   hardware.graphics = {
@@ -43,6 +107,9 @@ in
     extraPackages = with pkgs; [
       vulkan-loader
       vulkan-tools
+    ];
+    extraPackages32 = with pkgs.pkgsi686Linux; [
+      vulkan-loader
     ];
   };
 }

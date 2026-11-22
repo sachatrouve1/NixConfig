@@ -1,8 +1,8 @@
 {
-  config,
   pkgs,
   userName,
   hostName,
+  useCachy,
   ...
 }:
 {
@@ -26,7 +26,6 @@
       "wheel"
       "kvm"
     ];
-    packages = with pkgs; [ ];
   };
 
   # This value determines the NixOS release from which the default

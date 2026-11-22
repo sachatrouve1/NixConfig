@@ -2,9 +2,9 @@
 {
   imports = [
     ../../../home-modules/base.nix
-    ../../../home-modules/features/gaming.nix
     ../../../home-modules/features/hyprland.nix
     ../../../home-modules/features/librewolf.nix
+    ../../../home-modules/features/helium.nix
     ../../../home-modules/features/lazyvim/lazyvim.nix
     ../../../home-modules/features/vscode/vscode.nix
     ../../../home-modules/features/direnv.nix
@@ -23,7 +23,6 @@
       python314
       tree-sitter
       vscode-langservers-extracted
-      twig-language-server
       nixd
       nixfmt
       alejandra
@@ -108,8 +107,6 @@
       feh
       kdePackages.okular
       kdePackages.kruler
-      jetbrains.idea
-      jetbrains.phpstorm
       libreoffice
       qbittorrent
       pinta
@@ -117,15 +114,14 @@
       element-desktop
       wireshark
       vlc
-      kdePackages.kleopatra
       obs-studio
       proton-vpn
       protontricks
       inkscape
       seahorse
-      # audacity
+      audacity
     ];
-
-    services.playerctld.enable = true;
   };
+
+  services.playerctld.enable = true;
 }

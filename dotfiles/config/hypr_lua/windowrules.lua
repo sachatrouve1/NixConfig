@@ -122,11 +122,6 @@ hl.window_rule({
 	float = true,
 })
 
-hl.window_rule({
-	match = { class = "[Uu]niliste" },
-	float = true,
-})
-
 -- Screen-share (XWayland Video Bridge)
 hl.window_rule({
 	name = "xwayland-video-bridge",
@@ -169,6 +164,17 @@ hl.window_rule({
 hl.window_rule({
 	match = { class = "Emulator" },
 	float = true,
+})
+
+-- PREDEFINED WOSKPACES
+hl.window_rule({
+	match = { class = "Spotify" },
+	workspace = "9",
+})
+
+hl.window_rule({
+	match = { initial_title = "Discord" },
+	workspace = "10",
 })
 
 -- LAYER RULES
