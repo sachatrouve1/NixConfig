@@ -26,6 +26,8 @@
       kernelModules = [ ];
       luks.devices."luks-1349cbf1-40bb-41a8-8f34-2377a729ab4e".device =
         "/dev/disk/by-uuid/1349cbf1-40bb-41a8-8f34-2377a729ab4e";
+      luks.devices.cryptroot.device =
+        "/dev/disk/by-uuid/9b9f1d4d-d489-46cf-b827-b8dd34419a6b";
     };
   };
 

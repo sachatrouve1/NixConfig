@@ -8,12 +8,17 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./disko.nix
+    ../../modules/core/preservation.nix
     ../../modules/hardware/nvidia.nix
     ../../modules/profiles/desktop.nix
     ../../modules/profiles/gaming.nix
   ];
 
-  boot.kernelPackages = if useCachy then pkgs.linuxPackages_cachyos else pkgs.linuxPackages_zen;
+  fileSystems."/persistent".neededForBoot = true;
+
+  boot.kernelPackages =
+    if useCachy then pkgs.cachyosKernels.linuxPackages-cachyos-latest else pkgs.linuxPackages_zen;
 
   networking.hostName = hostName; # Define your hostname.
 

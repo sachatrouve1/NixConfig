@@ -27,6 +27,8 @@
 
       files = [
         "/etc/adjtime"
+        "/etc/shadow"
+        "/etc/passwd"
         {
           file = "/etc/machine-id";
           inInitrd = true;
@@ -54,4 +56,7 @@
       ];
     };
   };
+
+  # Prevent systemd-machine-id-commit failure with persistent machine-id
+  systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
 }
