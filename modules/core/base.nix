@@ -17,6 +17,9 @@
 
   networking.networkmanager.enable = true;
 
+  # Firmwares non libres (wifi, bluetooth, microcode…)
+  hardware.enableRedistributableFirmware = true;
+
   # Allow unfree packages (e.g., NVIDIA drivers)
   nixpkgs.config.allowUnfree = true;
 

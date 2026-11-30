@@ -20,6 +20,9 @@
 
   networking.hostName = hostName; # Define your hostname.
 
+  # Disque chiffré : on saute tuigreet et on se connecte directement
+  greetd.autoLogin = true;
+
   # Define a user account. Don't forget to set a password with 'passwd'.
   users.users.${userName} = {
     isNormalUser = true;
