@@ -10,9 +10,9 @@
     ./hardware-configuration.nix
     ./disko.nix
     ../../modules/core/preservation.nix
-    ../../modules/hardware/nvidia.nix
-    ../../modules/profiles/desktop.nix
-    ../../modules/profiles/gaming.nix
+    # ../../modules/hardware/nvidia.nix
+    # ../../modules/profiles/desktop.nix
+    # ../../modules/profiles/gaming.nix
   ];
 
   fileSystems."/persistent".neededForBoot = true;
