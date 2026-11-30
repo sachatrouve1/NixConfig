@@ -1,4 +1,10 @@
+{ userName, ... }:
 {
+  # Root en tmpfs : /etc/shadow repart de zéro à chaque boot, donc le mot de
+  # passe doit venir d'un fichier persistant (généré avec `mkpasswd`).
+  users.mutableUsers = false;
+  users.users.${userName}.hashedPasswordFile = "/persistent/passwords/${userName}";
+
   preservation = {
     enable = true;
 
@@ -27,8 +33,10 @@
 
       files = [
         "/etc/adjtime"
-        "/etc/shadow"
-        "/etc/passwd"
+        # Ne PAS persister /etc/passwd ni /etc/shadow : NixOS les régénère à
+        # chaque boot, et un bind-mount par-dessus masque les utilisateurs
+        # système (greeter, messagebus…). Les UID/GID sont gardés via
+        # /var/lib/nixos, le mot de passe via hashedPasswordFile ci-dessous.
         {
           file = "/etc/machine-id";
           inInitrd = true;
