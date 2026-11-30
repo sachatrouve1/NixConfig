@@ -10,8 +10,8 @@
     ./hardware-configuration.nix
     ./disko.nix
     ../../modules/core/preservation.nix
+    ../../modules/profiles/desktop.nix
     # ../../modules/hardware/nvidia.nix
-    # ../../modules/profiles/desktop.nix
     # ../../modules/profiles/gaming.nix
   ];
 
