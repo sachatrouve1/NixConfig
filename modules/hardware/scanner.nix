@@ -2,7 +2,6 @@
 {
   hardware.sane = {
     enable = true;
-    extraBackends = [ pkgs.sane-backends ];
   };
 
   users.users.${userName} = {

@@ -6,7 +6,7 @@ _: {
       });
       haskellPackages = prev.haskellPackages.override {
         overrides = hfinal: hprev: {
-          pdftotext = prev.haskell.lib.dontCheck hprev.pdftotext;
+          pdftotext = prev.haskell.lib.doJailbreak (prev.haskell.lib.dontCheck hprev.pdftotext);
         };
       };
       pywal16 = prev.pywal16.overrideAttrs (oldAttrs: {
