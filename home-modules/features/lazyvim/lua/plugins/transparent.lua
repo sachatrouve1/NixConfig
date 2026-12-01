@@ -5,7 +5,14 @@ return {
 		lazy = false,
 		priority = 1000,
 		opts = {},
-		config = function()
+		init = function()
+			-- Toujours activé : sinon le plugin lit son état depuis
+			-- ~/.local/share/nvim/transparent_cache (absent => désactivé)
+			vim.g.transparent_enabled = true
+		end,
+		config = function(_, opts)
+			require("transparent").setup(opts)
+
 			local function apply_custom_highlights()
 				local transparent_groups = {
 					-- Dashboard d'accueil (Snacks & Alpha)

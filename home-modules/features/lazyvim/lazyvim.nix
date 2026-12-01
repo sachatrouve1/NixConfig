@@ -76,6 +76,7 @@
           d2-vim
           rustaceanvim
           crates-nvim
+          transparent-nvim
           {
             name = "LuaSnip";
             path = luasnip;

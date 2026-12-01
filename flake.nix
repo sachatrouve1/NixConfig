@@ -1,11 +1,6 @@
 {
   description = "Multi-host config";
 
-  nixConfig = {
-    extra-substituters = [ "https://cache.lantian.pub/lantian" ];
-    extra-trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
-  };
-
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";

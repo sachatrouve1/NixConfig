@@ -11,6 +11,7 @@
 
   security.sudo.extraConfig = ''
     Defaults insults
+    Defaults lecture = never
   '';
 
   nix.settings.auto-optimise-store = true;

@@ -1,5 +1,7 @@
-{ userName, ... }:
+{ config, userName, ... }:
 {
+  # Desktop (Fujitsu) with a dedicated GTX 1060 and no iGPU: the NVIDIA card
+  # drives the displays directly, so no PRIME setup here.
   services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware = {
@@ -15,19 +17,19 @@
       # accessible via `nvidia-settings`.
       nvidiaSettings = true;
       open = false;
-
-      prime = {
-        offload = {
-          enable = true;
-          enableOffloadCmd = true;
-        };
-        intelBusId = "PCI:0:2:0";
-        nvidiaBusId = "PCI:1:0:0";
-      };
+      # GTX 1060 (Pascal, GP106) is only supported by the legacy 580.xx drivers
+      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
     };
 
     # Luminosity for external display:
     i2c.enable = true;
+  };
+
+  # Wayland / Hyprland on NVIDIA
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "nvidia";
+    GBM_BACKEND = "nvidia-drm";
+    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
   };
 
   users.users.${userName}.extraGroups = [ "i2c" ];
