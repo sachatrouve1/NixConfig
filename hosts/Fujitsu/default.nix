@@ -13,6 +13,7 @@
     ../../modules/hardware/nvidia.nix
     ../../modules/profiles/desktop.nix
     ../../modules/profiles/gaming.nix
+    ../../modules/services/ssh.nix
   ];
 
   fileSystems."/persistent".neededForBoot = true;
