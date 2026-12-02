@@ -19,7 +19,14 @@
         "/var/lib/systemd/backlight"
         "/var/lib/fwupd"
         "/var/lib/upower"
-        "/var/cache/tuigreet"
+        # tuigreet tourne en tant que "greeter" : il doit pouvoir écrire ici
+        # pour --remember (sinon le dossier est créé en root:root)
+        {
+          directory = "/var/cache/tuigreet";
+          user = "greeter";
+          group = "greeter";
+          mode = "0755";
+        }
         "/var/lib/docker"
         "/var/lib/mysql"
         "/var/lib/libvirt"
