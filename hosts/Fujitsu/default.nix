@@ -14,6 +14,7 @@
     ../../modules/profiles/desktop.nix
     ../../modules/profiles/gaming.nix
     ../../modules/services/ssh.nix
+    ../../modules/services/tetrapod.nix
   ];
 
   fileSystems."/persistent".neededForBoot = true;
