@@ -1,0 +1,84 @@
+@import "theme_pywal.css";
+@import "styles/modules-left.css";
+@import "styles/modules-center.css";
+@import "styles/modules-right.css";
+
+* {
+  font-family: "0xProto Nerd Font";
+  font-weight: bold;
+  font-size: 12px;
+  color: @main-fg;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  background: transparent;
+  margin-top: 6px;
+}
+
+/* Tighten vertical background height above/below 12px text */
+.modules-left label,
+.modules-center label,
+.modules-right label,
+.modules-left widget,
+.modules-center widget,
+.modules-right widget,
+#workspaces button {
+  margin-bottom: -1px;
+}
+
+/* hoverables */
+
+#clock.date:hover,
+#network:hover,
+#mpris:hover,
+#pulseaudio:hover,
+#custom-distro:hover,
+#custom-hyprsunset:hover {
+  color: @hover-fg;
+}
+
+/* states */
+
+.warning { color: @warning; }
+.critical { color: @critical; }
+.muted { color: @hover-fg; }
+
+/* dividers - 14px to keep bar height slim */
+
+#custom-left_div,
+#custom-left_inv,
+#custom-right_div,
+#custom-right_inv {
+  font-size: 14px;
+}
+
+/* buttons */
+
+button {
+  border-radius: 0;
+  padding: 0 5px;
+}
+button:hover {
+  background-color: @hover-bg;
+  color: @hover-fg;
+}
+
+/* tooltips */
+
+tooltip {
+  border: 2px solid @main-br;
+  border-radius: 10px;
+  background-color: @main-bg;
+}
+tooltip label {
+  margin: 2px 4px;
+  font-weight: normal;
+}
+tooltip decoration {
+  border: none;
+  background-color: transparent;
+}

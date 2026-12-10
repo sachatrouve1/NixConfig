@@ -1,0 +1,41 @@
+/* tray */
+
+#custom-traylauncher {
+  color: @accent;
+  font-size: 13px;
+}
+#tray {
+  padding-left: 6px;
+  padding-right: 10px;
+  color: #ffffff;
+}
+
+/* workspaces */
+
+#custom-left_div.1,
+#custom-right_div.1 {
+  color: @workspaces;
+}
+#workspaces {
+  background-color: @workspaces;
+}
+#workspaces button label {
+  margin-top: -2px;
+  margin-bottom: -2px;
+}
+#workspaces .persistent label {
+  font-size: 13px;
+  padding: 0 1px;
+}
+#workspaces .active label {
+  font-size: 14px;
+  color: @accent;
+  padding: 0 1px 0 0;
+}
+
+/* network bandwidth */
+
+#network {
+  padding: 0 6px;
+  margin-top: 1px;
+}

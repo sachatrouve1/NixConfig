@@ -19,6 +19,7 @@
         "/var/lib/systemd/backlight"
         "/var/lib/fwupd"
         "/var/lib/upower"
+        "/var/lib/tailscale/"
         # tuigreet tourne en tant que "greeter" : il doit pouvoir écrire ici
         # pour --remember (sinon le dossier est créé en root:root)
         {

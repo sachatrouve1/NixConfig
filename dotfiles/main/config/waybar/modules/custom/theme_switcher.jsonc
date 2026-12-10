@@ -1,0 +1,28 @@
+{
+    "group/theme_switcher": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/theme_switcher",
+            "custom/user"
+        ],
+        "drawer": {}
+    },
+
+    "custom/theme_switcher": {
+        "exec": "~/.config/waybar/scripts/theme-switcher.sh",
+        "return-type": "json",
+        "format": "{}",
+        "min-length": 4,
+        "max-length": 4,
+        "on-click": "~/.config/waybar/scripts/theme-switcher.sh next",
+        "on-click-right": "~/.config/waybar/scripts/theme-switcher.sh prev"
+    },
+
+    // username
+
+    "custom/user": {
+        "exec": "id --user --name",
+        "format": "{}",
+        "tooltip": false
+    }
+}

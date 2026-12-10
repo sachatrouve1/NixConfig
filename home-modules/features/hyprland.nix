@@ -1,4 +1,27 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  hostName,
+  ...
+}:
+let
+  mainDotfiles = ../../dotfiles/main;
+  hostDotfiles = ../../dotfiles/hosts + "/${hostName}";
+
+  # Standard dotfiles, overlaid with dotfiles/hosts/<hostName>/ when it exists
+  # (same layout as dotfiles/main: host files replace or add to the standard ones)
+  dotfiles = pkgs.runCommandLocal "dotfiles-${hostName}" { } ''
+    cp -r ${mainDotfiles} $out
+    chmod -R u+w $out
+    ${lib.optionalString (builtins.pathExists hostDotfiles) ''
+      cp -r ${hostDotfiles}/. $out/
+    ''}
+    # GTK CSS needs an absolute path for the wofi background logo
+    substituteInPlace $out/config/wofi/style.css \
+      --replace-fail "@HOME@" "${config.home.homeDirectory}"
+  '';
+in
 {
   home = {
     packages = with pkgs; [
@@ -46,14 +69,14 @@
 
     # Copy scripts
     file.".local/hypr/bin" = {
-      source = ../../dotfiles/local/hypr/bin;
+      source = "${dotfiles}/local/hypr/bin";
       recursive = true;
       executable = true;
     };
 
     # Copy nemo actions
     file.".local/share/nemo/actions" = {
-      source = ../../dotfiles/local/share/nemo/actions;
+      source = "${dotfiles}/local/share/nemo/actions";
       recursive = true;
     };
   };
@@ -61,21 +84,22 @@
   # Copy configs
   xdg = {
     configFile = {
-      fastfetch.source = ../../dotfiles/config/fastfetch;
-      foot.source = ../../dotfiles/config/foot;
-      "gtk-3.0".source = ../../dotfiles/config/gtk-3.0;
-      "gtk-4.0".source = ../../dotfiles/config/gtk-4.0;
-      hypr.source = ../../dotfiles/config/hypr_lua;
-      rofi.source = ../../dotfiles/config/rofi;
-      "wal/templates".source = ../../dotfiles/config/wal/templates;
-      "wal/hooks".source = ../../dotfiles/config/wal/hooks;
-      waybar.source = ../../dotfiles/config/waybar;
-      wlogout.source = ../../dotfiles/config/wlogout;
-      "wofi/config".source = ../../dotfiles/config/wofi/config;
-      "wofi/nix_logo.png".source = ../../dotfiles/config/wofi/nix_logo.png;
-      "wofi/style.css".text = builtins.replaceStrings [ "@HOME@" ] [ config.home.homeDirectory ] (
-        builtins.readFile ../../dotfiles/config/wofi/style.css
-      );
+      fastfetch.source = "${dotfiles}/config/fastfetch";
+      foot.source = "${dotfiles}/config/foot";
+      "gtk-3.0".source = "${dotfiles}/config/gtk-3.0";
+      "gtk-4.0".source = "${dotfiles}/config/gtk-4.0";
+      wofi.source = "${dotfiles}/config/wofi";
+      "wal/templates".source = "${dotfiles}/config/wal/templates";
+      "wal/hooks".source = "${dotfiles}/config/wal/hooks";
+      wlogout.source = "${dotfiles}/config/wlogout";
+      hypr = {
+        source = "${dotfiles}/config/hypr";
+        recursive = true;
+      };
+      waybar = {
+        source = "${dotfiles}/config/waybar";
+        recursive = true;
+      };
     };
   };
 }
