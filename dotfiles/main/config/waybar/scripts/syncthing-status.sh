@@ -4,7 +4,7 @@
 # error/offline icon instead of pretending everything is idle.
 
 API="https://127.0.0.1:8384"
-KEYFILE="$HOME/.config/waybar/scripts/.syncthing-key"
+KEYFILE="$HOME/.cache/syncthing/.syncthing-key"
 
 emit() {
   # emit <icon> <class> <tooltip>
