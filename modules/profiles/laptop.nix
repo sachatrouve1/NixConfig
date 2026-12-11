@@ -19,6 +19,7 @@ _: {
     ../services/wine.nix
     ../services/ollama.nix
     ../services/mariadb.nix
+    ../services/syncthing.nix
     # ../services/bentopdf.nix
   ];
 

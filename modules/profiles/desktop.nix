@@ -12,10 +12,11 @@ _: {
     ../services/greetd.nix
     ../core/hypr_env.nix
     ../services/docker.nix
-    #../services/ollama.nix
     ../services/thunar.nix
     ../services/nix-ld.nix
     ../services/virtual.nix
     ../services/wine.nix
+    ../services/syncthing.nix
+    #../services/ollama.nix
   ];
 }
