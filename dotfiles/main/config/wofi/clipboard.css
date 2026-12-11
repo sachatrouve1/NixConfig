@@ -1,0 +1,39 @@
+/* ~/.config/wofi/clipboard.css - launcher style, enlarged for the clipboard */
+@import url("file://@HOME@/.config/wofi/style.css");
+
+window {
+    font-size: 17px;
+}
+
+/* No logo here: the list takes the whole window */
+#outer-box {
+    background-image: none;
+}
+
+#input {
+    margin: 10px 10px 10px 10px;
+}
+
+/* Background on the scroll area, so the panel keeps its size while filtering */
+#scroll {
+    margin: 0px 10px 10px 10px;
+    padding: 4px;
+    border-radius: 12px;
+    background-color: rgba(22, 25, 37, 0.88);
+}
+
+#inner-box {
+    padding: 0px;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Compact rows, all the same height */
+#entry {
+    padding: 3px 12px;
+    margin: 1px 0px;
+}
+
+#text {
+    min-height: 24px;
+}

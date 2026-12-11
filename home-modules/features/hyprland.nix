@@ -17,8 +17,8 @@ let
     ${lib.optionalString (builtins.pathExists hostDotfiles) ''
       cp -r ${hostDotfiles}/. $out/
     ''}
-    # GTK CSS needs an absolute path for the wofi background logo
-    substituteInPlace $out/config/wofi/style.css \
+    # GTK CSS needs absolute paths (wofi background logo, imported stylesheet)
+    substituteInPlace $out/config/wofi/style.css $out/config/wofi/clipboard.css \
       --replace-fail "@HOME@" "${config.home.homeDirectory}"
   '';
 in
@@ -37,7 +37,6 @@ in
       qt6.qtwayland
 
       waybar
-      rofi
       wofi
       pywal
       grim

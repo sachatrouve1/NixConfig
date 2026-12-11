@@ -1,40 +1,53 @@
 #!/usr/bin/env bash
-## /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
-# Clipboard Manager. This script uses cliphist, rofi, and wl-copy.
+# Clipboard Manager. This script uses cliphist, wofi, and wl-copy.
 
 # Actions:
-# CTRL Del to delete an entry
-# ALT Del to wipe clipboard contents
+# Enter              copy the selected entry
+# CTRL Del, Enter    delete the selected entry
+# ALT Del, Enter     wipe clipboard history
+# (wofi custom keys only set the exit code, hence the Enter to validate;
+#  Escape cancels)
+
+# Toggle: close wofi if it is already open
+pkill wofi && exit
 
 while true; do
-    result=$(
-        rofi -dmenu \
-            -kb-custom-1 "Control-Delete" \
-            -kb-custom-2 "Alt-Delete" \
-            -config ~/.config/rofi/themes/clipboard.rasi < <(cliphist list)
-    )
+    # One line per entry: 107 characters fit in the window width
+    mapfile -t entries < <(cliphist -preview-width 107 list)
+    [ "${#entries[@]}" -eq 0 ] && exit
 
-    case "$?" in
-        1)
+    # Hide the cliphist ids, and get back the line number of the selection
+    index=$(
+        printf '%s\n' "${entries[@]#*$'\t'}" | wofi --show dmenu \
+            --prompt "Clipboard..." \
+            --style "$HOME/.config/wofi/clipboard.css" \
+            --width 1150 --height 70% \
+            -D dmenu-print_line_num=true \
+            -D no_custom_entry=true \
+            -D allow_images=false \
+            -D use_search_box=false \
+            -D key_custom_0=Ctrl-Delete \
+            -D key_custom_1=Alt-Delete
+    )
+    status=$?
+
+    [[ "$index" =~ ^[0-9]+$ ]] || exit
+    entry="${entries[$index]}"
+
+    case "$status" in
+        0)
+            cliphist decode <<<"$entry" | wl-copy
             exit
             ;;
-        0)
-            case "$result" in
-                "")
-                    continue
-                    ;;
-                *)
-                    cliphist decode <<<"$result" | wl-copy
-                    exit
-                    ;;
-            esac
-            ;;
         10)
-            cliphist delete <<<"$result"
+            cliphist delete <<<"$entry"
             ;;
         11)
             cliphist wipe
+            exit
+            ;;
+        *)
+            exit
             ;;
     esac
 done
-

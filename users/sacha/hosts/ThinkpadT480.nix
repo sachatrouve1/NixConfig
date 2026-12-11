@@ -108,8 +108,8 @@
       feh
       kdePackages.okular
       kdePackages.kruler
-      jetbrains.idea
-      jetbrains.phpstorm
+      intellij-idea
+      phpstorm
       libreoffice
       qbittorrent
       pinta
