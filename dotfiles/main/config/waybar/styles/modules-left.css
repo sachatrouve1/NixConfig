@@ -54,8 +54,6 @@
 #custom-syncthing.syncthing-idle {
   color: @blue;
 }
-#custom-syncthing.syncthing-offline {
-}
-#custom-syncthing.syncthing-error {
+#custom-syncthing.syncthing-offline #custom-syncthing.syncthing-error {
   color: @red;
 }

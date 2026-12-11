@@ -34,7 +34,7 @@ code="$(printf '%s' "$resp" | tail -n1)"
 conns="$(printf '%s' "$resp" | sed '$d')"
 
 if [ -z "$code" ] || [ "$code" = "000" ]; then
-  emit "󰅙" "syncthing-offline" "Syncthing not responding"
+  emit "󰅤" "syncthing-offline" "Syncthing not responding"
   exit 0
 fi
 if [ "$code" != "200" ]; then
