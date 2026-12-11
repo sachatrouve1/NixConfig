@@ -31,7 +31,7 @@
     "custom/right_div#1",
     "custom/moonphase",
     "custom/syncthing",
-    "network#bandwidth",
+    "network#bandwidth"
     // "tray"
     // "hyprland/window"
   ],
