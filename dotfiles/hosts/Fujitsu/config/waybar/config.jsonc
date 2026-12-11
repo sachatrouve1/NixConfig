@@ -15,6 +15,7 @@
     "~/.config/waybar/modules/custom/temperature.jsonc",
     "~/.config/waybar/modules/extras/tray.jsonc",
     "~/.config/waybar/modules/network#bandwidth.jsonc",
+    "~/.config/waybar/modules/custom/syncthing.jsonc",
   ],
 
   // layout
@@ -23,6 +24,7 @@
     "custom/left_div#1",
     "hyprland/workspaces",
     "custom/right_div#1",
+    "custom/syncthing",
     "network#bandwidth",
   ],
   "modules-center": [

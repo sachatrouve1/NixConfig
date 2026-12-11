@@ -1,0 +1,10 @@
+{
+  "custom/syncthing": {
+    "exec": "~/.config/waybar/scripts/syncthing-status.sh",
+    "return-type": "json",
+    "interval": 30,
+    "tooltip": true,
+    "on-click": "xdg-open https://127.0.0.1:8384",
+    "min-length": 4,
+  },
+}

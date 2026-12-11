@@ -43,8 +43,8 @@ window#waybar {
 
 /* states */
 
-.warning { color: @warning; }
-.critical { color: @critical; }
+.warning { color: @orange; }
+.critical { color: @red; }
 .muted { color: @hover-fg; }
 
 /* dividers - 14px to keep bar height slim */

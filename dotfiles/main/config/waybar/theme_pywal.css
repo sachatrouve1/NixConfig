@@ -3,9 +3,10 @@
 @define-color white           #ffffff;
 @define-color black           #000000;
 
-@define-color warning         #e5c890;
-@define-color critical        #e78284;
-@define-color charging        #a6d189;
+@define-color green           #a6d189;
+@define-color orange          #e5c890;
+@define-color red             #e78284;
+@define-color blue            #33aaff;
 
 /*
     bg - background

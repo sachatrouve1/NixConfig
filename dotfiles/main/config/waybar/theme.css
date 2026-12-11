@@ -58,6 +58,4 @@
 
 /* state colors */
 
-@define-color warning		@yellow;
-@define-color critical		@red;
-@define-color charging		@green;
+@define-color orange		@yellow;
