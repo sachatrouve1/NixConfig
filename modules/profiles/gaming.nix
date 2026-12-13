@@ -5,7 +5,8 @@
   ...
 }:
 let
-  isThinkpad = config.networking.hostName == "ThinkpadT480";
+  # PRIME offload (hybrid laptop GPU): run games on the NVIDIA dGPU
+  useOffload = config.hardware.nvidia.prime.offload.enable;
 
   pkgs-9-4 =
     import
@@ -57,7 +58,7 @@ let
       '';
     };
 
-  wrapIfThinkpad = pkg: if isThinkpad then nvidiaOffload pkg else pkg;
+  wrapIfOffload = pkg: if useOffload then nvidiaOffload pkg else pkg;
 in
 {
   programs = {
@@ -67,7 +68,7 @@ in
         pkgs.proton-ge-bin
       ];
       package =
-        if isThinkpad then
+        if useOffload then
           pkgs.steam.override {
             extraEnv = {
               __NV_PRIME_RENDER_OFFLOAD = "1";
@@ -88,14 +89,14 @@ in
     };
   };
 
-  environment.sessionVariables = lib.mkIf isThinkpad {
+  environment.sessionVariables = lib.mkIf useOffload {
     GAMEMODERUNEXEC = "nvidia-offload";
   };
 
   environment.systemPackages = with pkgs; [
     mangohud
     # Minecraft 26.3+ crée sa fenêtre via SDL (LWJGL 3.4.3), qui charge libwayland à l'exécution
-    (wrapIfThinkpad (
+    (wrapIfOffload (
       pkgs-9-4.prismlauncher.override {
         additionalLibs = with pkgs-9-4; [
           wayland
@@ -103,10 +104,10 @@ in
         ];
       }
     ))
-    (wrapIfThinkpad lutris)
-    (wrapIfThinkpad heroic)
-    (wrapIfThinkpad supertuxkart)
-    (wrapIfThinkpad ryubing)
+    (wrapIfOffload lutris)
+    (wrapIfOffload heroic)
+    (wrapIfOffload supertuxkart)
+    (wrapIfOffload ryubing)
   ];
 
   hardware.graphics = {
