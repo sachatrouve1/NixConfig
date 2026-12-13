@@ -94,7 +94,15 @@ in
 
   environment.systemPackages = with pkgs; [
     mangohud
-    (wrapIfThinkpad pkgs-9-4.prismlauncher)
+    # Minecraft 26.3+ crée sa fenêtre via SDL (LWJGL 3.4.3), qui charge libwayland à l'exécution
+    (wrapIfThinkpad (
+      pkgs-9-4.prismlauncher.override {
+        additionalLibs = with pkgs-9-4; [
+          wayland
+          libxkbcommon
+        ];
+      }
+    ))
     (wrapIfThinkpad lutris)
     (wrapIfThinkpad heroic)
     (wrapIfThinkpad supertuxkart)
