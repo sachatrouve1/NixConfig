@@ -51,7 +51,6 @@ hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd(term .. " -e btop"))
 hl.bind("SUPER + D", hl.dsp.exec_cmd("vesktop"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("spotify"))
 hl.bind("CTRL + Escape", hl.dsp.exec_cmd("hyprpicker -a -f rgb &"))
-hl.bind("CTRL + code:49", hl.dsp.exec_cmd("kruler"))
 
 -- menus
 hl.bind("SUPER + A", hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))

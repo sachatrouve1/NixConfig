@@ -50,7 +50,6 @@
       networkmanagerapplet
       udiskie
       pamixer
-      cava
       eza
       pavucontrol
       caffeine-ng
@@ -106,7 +105,6 @@
       spotify
       feh
       kdePackages.okular
-      kdePackages.kruler
       libreoffice
       qbittorrent
       pinta
