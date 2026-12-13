@@ -12,13 +12,17 @@
 pkill wofi && exit
 
 while true; do
-    # One line per entry: 107 characters fit in the window width
-    mapfile -t entries < <(cliphist -preview-width 107 list)
+    # One line per entry: 107 characters fit in the window width,
+    # minus the 5 taken by the entry number
+    mapfile -t entries < <(cliphist -preview-width 102 list)
     [ "${#entries[@]}" -eq 0 ] && exit
 
-    # Hide the cliphist ids, and get back the line number of the selection
+    # Number the entries in place of the cliphist ids, and get back the
+    # line number of the selection
     index=$(
-        printf '%s\n' "${entries[@]#*$'\t'}" | wofi --show dmenu \
+        for i in "${!entries[@]}"; do
+            printf '%3d  %s\n' "$((i + 1))" "${entries[i]#*$'\t'}"
+        done | wofi --show dmenu \
             --prompt "Clipboard..." \
             --style "$HOME/.config/wofi/clipboard.css" \
             --width 1150 --height 70% \
