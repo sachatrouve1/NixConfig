@@ -118,6 +118,7 @@
       inkscape
       seahorse
       audacity
+      parsec-bin
     ];
   };
 
