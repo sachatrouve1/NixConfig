@@ -8,6 +8,6 @@
     phpstorm
     kdePackages.kleopatra
     stellarium
-    moonlight-qt # client de streaming (host Sunshine : Fujitsu)
+    moonlight-qt # client de streaming (host nshine : Fujitsu)
   ];
 }

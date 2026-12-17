@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   # Streaming de jeux (host) : on s'y connecte avec Moonlight.
   # Interface web de configuration / appairage : https://localhost:47990
   # Config et appareils appairés stockés dans ~/.config/sunshine (/home est persistant).
